@@ -116,6 +116,7 @@ alibaba/alisql 20781
 alibaba/graphscope 20782
 alibaba/havenask 20784
 alibaba/loongcollector 20783
+alibaba/tengine 20794
 alibaba/zvec 20780
 alicevision/alicevision 20782
 alienatedsec/yi-hack-v5 20773
@@ -126,6 +127,7 @@ alliedmodders/amxmodx 20790
 alliedmodders/metamod-source 20790
 alliedmodders/sourcemod 20786
 aloistr/swisseph 20787
+alphaxiv/openresearch 20794
 altalex531/openglass 20788
 altinity/clickhouse-operator 20783
 alvr-org/alvr 20781
@@ -201,6 +203,7 @@ ashvardanian/stringzilla 20782
 assaultcube/ac 20786
 assetnote/kiterunner 20783
 assimp/assimp 20780
+astarnetwork/astar 20794
 asterisk/asterisk 20782
 astra-toolbox/astra-toolbox 20790
 astronautlevel2/anemone3ds 20786
@@ -214,6 +217,7 @@ attractivechaos/kann 20788
 auburn/fastnoise2 20785
 audeering/opensmile 20787
 audio4linux/jdsp4linux 20784
+augustss/microhs 20794
 automic-vault/automic-vault 20790
 autotrace/autotrace 20788
 autowarefoundation/vision_pilot 20787
@@ -429,10 +433,12 @@ chuyu-team/yy-thunks 20786
 cifertech/esp32-div 20782
 cifertech/nrfbox 20783
 cifertech/rf-clown 20783
+cifertech/tamafi 20794
 cinder/cinder 20781
 circuitsetup/expandable-6-channel-esp32-energy-meter 20790
 cisco-ai-defense/defenseclaw 20787
 cisco-talos/clamav 20781
+cjcliffe/cubicsdr 20794
 ckolivas/lrzip 20790
 clastix/kamaji 20783
 clechasseur/pathcopycopy 20786
@@ -496,12 +502,14 @@ coroot/coroot 20781
 corosync/corosync 20785
 cortesi/devd 20782
 cortesi/modd 20783
+cosmo-wander-ai/cosmo-edge 20794
 cosmwasm/cw-plus 20791
 costela/wesher 20786
 covenantsql/covenantsql 20790
 cozodb/cozo 20782
 cozystack/cozystack 20783
 cp2k/cp2k 20785
+cpamp-hq/cpamp 20794
 craftablescience/vpkedit 20788
 cratercrash/godot-orchestrator 20784
 crazii/sbemu 20787
@@ -543,6 +551,7 @@ dacotaco/priiloader 20790
 daijro/camoufox 20773
 dalance/amber 20787
 dalathegreat/battery-emulator 20783
+daminoup88/wattseal 20794
 danieleteti/delphimvcframework 20785
 danielpaulus/go-ios 20783
 danielswolf/rhubarb-lip-sync 20783
@@ -642,6 +651,7 @@ drdonk/unlocker 20782
 dreamtowards/ethertum 20790
 drmortalwombat/oscar64 20790
 droninflight/dronin 20784
+dropbox/witchcraft 20794
 ds-homebrew/godmode9i 20790
 ds-homebrew/nds-bootstrap 20785
 ds-homebrew/twilightmenu 20782
@@ -666,6 +676,7 @@ ea31337/ea31337 20785
 earlephilhower/arduino-pico 20783
 easylive2d/live2d-py 20790
 ebiggers/libdeflate 20785
+echovic/risso 20794
 eclipse-ecal/ecal 20786
 eclipse-paho/paho.mqtt.c 20783
 ecubus/ecubus-pro 20787
@@ -744,6 +755,7 @@ espressif/arduino-esp32 20780
 esrlabs/chipmunk 20787
 estesp/manifest-tool 20787
 ethangreen-dev/lovely-injector 20790
+ethereum-optimism/optimism 20794
 ethz-adrl/ifopt 20787
 etorth/mir2x 20790
 etternagame/etterna 20790
@@ -1190,6 +1202,7 @@ jmgr/actiona 20788
 jmorton06/lumos 20784
 jmpews/dobby 20782
 jniebuhr/gaggimate 20787
+joaquinbejar/orderbook-rs 20794
 joexbayer/retros-32 20788
 johanchane/clashtui 20790
 johanneskaufmann/html-to-markdown 20782
@@ -1334,6 +1347,7 @@ kungfu-systems/kungfu 20782
 kvcache-ai/mooncake 20781
 kyleneideck/backgroundmusic 20780
 kythe/kythe 20783
+kytyps5/kytyps5 20794
 laamaa/m8c 20790
 ladislav-zezula/stormlib 20790
 ladybugdb/ladybug 20783
@@ -1451,6 +1465,7 @@ livekit/rust-sdks 20791
 llamaedge/llamaedge 20784
 lldap/lldap 20781
 lldpd/lldpd 20788
+llm-d/llm-d-router 20794
 llnl/rose 20790
 llnl/sundials 20790
 llnl/zfp 20787
@@ -1551,6 +1566,7 @@ maxritter/diy-thermocam 20785
 mayaposch/nymphcast 20783
 mazupo/pi-webrtc 20786
 mbed-tls/mbedtls 20781
+mchughalex/skate3recomp 20794
 mcmilk/7-zip-zstd 20781
 mcnopper/opengl 20783
 mcontrolsuite/mcontrolcenter 20787
@@ -1654,6 +1670,7 @@ mooncake-labs/pg_mooncake 20783
 moonholder/wuwa_mod_fixer 20786
 moonlight-stream/moonlight-android 20781
 moonlight-stream/moonlight-qt 20780
+moonmath-ai/icicle 20794
 moonshine-ai/moonshine 20780
 moq-dev/moq 20784
 morganamilo/paru 20781
@@ -1669,6 +1686,7 @@ mptre/yank 20784
 mrdrelliot/luminaengine 20790
 mriscoc/ender3v2s1 20783
 mrpt/mrpt 20783
+mruby/mruby 20794
 msitarzewski/brew-browser 20780
 msm8916-mainline/lk2nd 20790
 mstorsjo/llvm-mingw 20783
@@ -1886,6 +1904,7 @@ openfaas/faasd 20783
 openfast/openfast 20787
 openframeworks/openframeworks 20780
 opengamingcollective/asusctl 20790
+opengemini/opengemini 20794
 openhmd/openhmd 20785
 openhpc/ohpc 20786
 openidc/mod_auth_openidc 20786
@@ -1989,6 +2008,7 @@ pciutils/pciutils 20790
 pcre2project/pcre2 20785
 pdal/pdal 20785
 peazip/peazip 20781
+peetzweg/opendisplay 20794
 pegainfer-project/pegainfer 20788
 pelletier/go-toml 20783
 pendulum-project/ntpd-rs 20786
@@ -2007,6 +2027,7 @@ pgrouting/pgrouting 20785
 ph1p/ikea-led-obegraensad 20787
 phandasm/waveform 20790
 phdlee/uvk5cec 20791
+phdussud/pico-dirtyjtag 20794
 philipk/boilr 20783
 phiresky/sqlite-zstd 20784
 phobos-developers/phobos 20791
@@ -2122,6 +2143,7 @@ radareorg/radare2 20780
 radareorg/radare2-book 20787
 radiantly/invisiwind 20787
 raicuparta/rai-pal 20788
+rainchus/donkey-kong-64-recompiled 20794
 rainmakerv3/bb_launcher 20790
 rakshasa/rtorrent 20782
 ralim/ironos 20781
@@ -2163,6 +2185,7 @@ reimunotmoe/ydotool 20783
 relan/exfat 20787
 remorses/gpuix 20783
 replicatedhq/troubleshoot 20790
+res2k/hdrtray 20794
 resurrecting-open-source-projects/scrot 20790
 return-to-the-roots/s25client 20790
 reupen/columns_ui 20790
@@ -2197,6 +2220,7 @@ rocm/fastflowlm 20783
 rocm/rocm-systems 20790
 rocq-prover/rocq 20781
 roddhjav/apparmor.d 20788
+roflmuffin/counterstrikesharp 20794
 rogerbinns/apsw 20787
 roleoroleo/yi-hack-mstar 20787
 rolldown/rolldown 20780
@@ -2209,6 +2233,7 @@ rosalie241/rmg 20786
 rosenpass/rosenpass 20785
 royqh1979/redpanda-cpp 20784
 royshil/obs-backgroundremoval 20782
+rpi-monitor/rpi-monitor 20794
 rpm-software-management/rpm 20790
 rsadsb/adsb_deku 20788
 rsdkmodding/sonic-mania-decompilation 20788
@@ -2235,6 +2260,7 @@ rxnaison/epson-waste-reset 20773
 rzeldent/esp32cam-rtsp 20785
 s2e/s2e 20791
 sadoyan/aralez 20788
+safijari/openpuck 20794
 sagernet/sing-geosite 20786
 saghen/frizbee 20790
 saghul/txiki.js 20783
@@ -2283,6 +2309,7 @@ serhmarch/modbustools 20790
 sethrobinson/patchy 20787
 setsunayukiovo/x64dbg-mcp 20790
 sfml/sfml 20780
+sfztools/sfizz 20794
 sh0ckfr/universal-dear-imgui-hook 20791
 shadowblip/inputplumber 20790
 shadowsocks/shadowsocks-rust 20780
@@ -2330,6 +2357,7 @@ slamtec/rplidar_sdk 20790
 sleep3r/mtproto.zig 20783
 sleeyax/burp-awesome-tls 20783
 sleuthkit/sleuthkit 20783
+slickamogus/sh1pc 20794
 slickamogus/silent-hill-decomp 20788
 slimevr/slimevr-tracker-esp 20786
 slimtoolkit/slim 20780
@@ -2475,6 +2503,7 @@ techunrestricted/windiskwriter 20782
 tektoncd/pipeline 20781
 tektoncd/triggers 20790
 tencent/bqlog 20790
+tencent/libpag 20794
 tencent/loli_profiler 20790
 tencent/ncnn 20780
 tencent/puerts 20781
@@ -2554,6 +2583,7 @@ translucenttb/translucenttb 20780
 treadiehq/port-kill 20783
 tree-sitter-grammars/tree-sitter-markdown 20790
 trepan-debuggers/remake 20787
+trifectatechfoundation/statime 20794
 trifectatechfoundation/sudo-rs 20782
 triwinds/ns-emu-tools 20782
 troglobit/mg 20790
@@ -2625,6 +2655,7 @@ valvesoftware/steam-audio 20783
 vanilla-os/apx 20790
 varmd/wine-wayland 20787
 vasi/pixz 20788
+vdemichev/diann 20794
 vector35/binaryninja-api 20785
 vedika-io/xalen-ephemeris 20780
 vektah/gqlparser 20790
@@ -2652,6 +2683,7 @@ viest/php-ext-xlswriter 20783
 vifm/vifm 20783
 vimpop/ucraft 20791
 vincentlaucsb/csv-parser 20786
+vinixorg/vinix 20794
 violiate/bili_ticket_rush 20786
 virustotal/vt-cli 20784
 virustotal/yara 20790
@@ -2684,8 +2716,10 @@ waditu/czsc 20781
 wal-g/wal-g 20782
 wallarm/api-firewall 20790
 wangfenjin/simple 20787
+wangyu-/tinyfecvpn 20794
 wangyu-/tinyportmapper 20787
 wangyu-/udp2raw 20787
+wangyu-/udpspeeder 20794
 warewulf/warewulf 20790
 wargio/naxsi 20791
 wargus/stratagus 20788
@@ -2721,6 +2755,7 @@ williamvenner/gmpublisher 20785
 windirstat/windirstat 20782
 windmill-labs/windmill 20780
 windowsair/wireless-esp8266-dap 20790
+windshiftapp/windshift 20794
 winegui/winegui 20791
 winfsp/sshfs-win 20781
 winfsp/winfsp 20781
@@ -2751,8 +2786,10 @@ xboxdev/extract-xiso 20785
 xcuri0/rebaruefi 20783
 xdp-project/xdp-tutorial 20783
 xeeynamo/sotn-decomp 20786
+xeneva/xenevaos 20794
 xerpi/vita-udcd-uvc 20790
 xerpi/vita2hos 20785
+xiaojieonly/ehviewer_cn_sxj 20794
 xiaotong6666/fusehide 20780
 xiaoyifang/goldendict-ng 20783
 xilinx/mlir-aie 20790
@@ -2815,6 +2852,7 @@ yubico/yubikey-manager 20780
 yue/yue 20782
 yukihoaa/waifu2x_snowshell 20790
 yun-liu/rcf 20788
+yurijmikhalevich/rclip 20794
 yutaka-sawada/multipar 20785
 yuzhii0718/bl-mt798x-dhcpd 20791
 yym68686/uni-api 20785
@@ -2845,6 +2883,7 @@ zeromq/czmq 20785
 zeromq/libzmq 20780
 zeromq/zyre 20787
 zerotier/zeronsd 20790
+zetaloop/betterwx 20794
 zeux/meshoptimizer 20781
 zeux/pugixml 20782
 zhenorzz/goploy 20785
