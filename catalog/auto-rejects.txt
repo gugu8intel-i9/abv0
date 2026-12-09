@@ -209,7 +209,7 @@ astra-toolbox/astra-toolbox 20790
 astronautlevel2/anemone3ds 20786
 asuswrt-merlin/asuswrt-merlin.ng-3004.gnuton 20780
 asuswrt-merlin/asuswrt-merlin.ng-gnuton 20773
-asymptote-labs/agent-beacon 20766
+asymptote-labs/agent-beacon 20796
 async-profiler/async-profiler 20781
 atmosphere-nx/atmosphere 20780
 attify/firmware-analysis-toolkit 20784
@@ -295,7 +295,7 @@ bitdefender/bddisasm 20786
 bitmaker-hub/nerdminer_v2 20783
 bitnami/sealed-secrets 20781
 bitwarden/agent-access 20780
-bitwarden/sdk-sm 20766
+bitwarden/sdk-sm 20796
 bjornbytes/lovr 20783
 bkryza/clang-uml 20787
 bkshepherd/daisyseedprojects 20790
@@ -340,7 +340,7 @@ brunolevy/geogram 20783
 brutpitt/glchaos.p 20787
 btcgpu/btcgpu 20790
 buddhi1980/mandelbulber2 20786
-buddy-compiler/buddy-mlir 20766
+buddy-compiler/buddy-mlir 20796
 bufbuild/protovalidate 20784
 buggins/coolreader 20791
 build-cpp/cmkr 20790
@@ -660,7 +660,7 @@ dsp56300/gearmulator 20784
 dtolm/vkfft 20784
 dtolnay/cxx 20781
 ducalex/retro-go 20785
-duckdb/pg_duckdb 20766
+duckdb/pg_duckdb 20796
 duet3d/reprapfirmware 20786
 duixcom/duix-avatar 20780
 duixcom/duix-mobile 20781
@@ -765,7 +765,7 @@ eunomia-bpf/eunomia-bpf 20787
 evan-buss/openbooks 20783
 everydaythingssoftware/citadel 20785
 everythingsuckz/tg-filestreambot 20783
-evokoa/pggraph 20766
+evokoa/pggraph 20796
 exein-io/pulsar 20786
 exeldro/obs-move-transition 20787
 exeldro/obs-source-record 20790
@@ -895,7 +895,7 @@ geo-tp/esp32-bit-pirate 20781
 geode-sdk/geode 20783
 geoffreybennett/alsa-scarlett-gui 20785
 gerbilsoft/rom-properties 20790
-getanteon/anteon 20766
+getanteon/anteon 20796
 getseabird/seabird 20785
 getsentry/sentry-native 20790
 getsentry/symbolic 20790
@@ -1155,7 +1155,7 @@ itas109/cserialport 20787
 itisyang/playerdemo 20786
 ivanhanloth/zonedeck 20790
 ivorysql/ivorysql 20786
-ixray-team/ixray-1.6-stcop 20766
+ixray-team/ixray-1.6-stcop 20796
 ja2-stracciatella/ja2-stracciatella 20790
 jackhumbert/let_there_be_flight 20780
 jacopopan/aerial-autonomy-stack 20787
@@ -1191,7 +1191,7 @@ jfjallid/go-secdump 20791
 jguer/yay 20780
 jhhoward/microweb 20790
 jhrobotics/softgpu 20786
-jiangtaovan/tdxrs 20766
+jiangtaovan/tdxrs 20796
 jimuzhe/tiez-clipboard 20783
 jingmatrix/neozygisk 20783
 jingmatrix/teesimulator 20783
@@ -1322,7 +1322,7 @@ kubean-io/kubean 20791
 kubedb/cli 20788
 kubeedge/kubeedge 20781
 kubeflow/trainer 20783
-kubeovn/kube-ovn 20766
+kubeovn/kube-ovn 20796
 kuberay-project/kuberay 20783
 kubernetes-sigs/agent-sandbox 20782
 kubernetes-sigs/aws-load-balancer-controller 20782
@@ -1460,7 +1460,7 @@ liset999/zendesktop 20780
 liteldev/levilamina 20784
 litmuschaos/litmus 20781
 little-brother/sqlite-gui 20785
-liudf0716/xkcptun 20766
+liudf0716/xkcptun 20796
 livekit/rust-sdks 20791
 llamaedge/llamaedge 20784
 lldap/lldap 20781
@@ -1500,7 +1500,7 @@ lumorti/quandoom 20787
 lunarg/gfxreconstruct 20790
 luskaner/ageserver 20790
 luxcorerender/luxcore 20785
-lvgl/lvgl 20766
+lvgl/lvgl 20796
 lwch/natpass 20782
 lwindolf/liferea 20787
 lxc/distrobuilder 20787
@@ -1535,7 +1535,7 @@ marcomorosi06/wifiaudiostreaming-desktop 20780
 marekkon5/onetagger 20786
 marhkb/pods 20786
 mariadb-operator/mariadb-operator 20786
-marin-m/songrec 20766
+marin-m/songrec 20796
 mario-deluna/php-glfw 20790
 mariotaku/moonlight-tv 20784
 markaren/threepp 20786
@@ -1570,7 +1570,6 @@ mchughalex/skate3recomp 20794
 mcmilk/7-zip-zstd 20781
 mcnopper/opengl 20783
 mcontrolsuite/mcontrolcenter 20787
-mctechnology17/zmk-nice-oled 20766
 mdbtools/mdbtools 20786
 mean00/avidemux2 20787
 meatpihq/wican-fw 20788
@@ -1601,7 +1600,7 @@ mhsanaei/3x-ui 20780
 micahkepe/jsongrep 20790
 michaelrsweet/mxml 20791
 michaelwillis/dragonfly-reverb 20786
-michalsc/emu68 20766
+michalsc/emu68 20796
 michelhe/rustboyadvance-ng 20790
 micmacign/micmac 20787
 micropythonos/micropythonos 20787
@@ -1621,7 +1620,7 @@ microsoft/symcrypt 20787
 microsoft/sysmon-linux 20783
 microsoft/terminal 20780
 microsoft/typescript 20780
-microsoft/win32metadata 20766
+microsoft/win32metadata 20796
 microsoft/windows-machine-learning 20786
 microsoft/winget-cli 20780
 microsoft/wsl 20780
@@ -1664,7 +1663,7 @@ mon5termatt/medicat_installer 20782
 moneymanagerex/moneymanagerex 20783
 mongodb/mongo-c-driver 20787
 mongodb/mongo-cxx-driver 20786
-mongodb/mongo-go-driver 20766
+mongodb/mongo-go-driver 20796
 mongoose-os-apps/shelly-homekit 20783
 mooncake-labs/pg_mooncake 20783
 moonholder/wuwa_mod_fixer 20786
@@ -1765,7 +1764,7 @@ ngtcp2/ngtcp2 20784
 nguyenphutrong/quotio 20782
 nhas/reverse_ssh 20784
 nheko-reborn/nheko 20783
-nianzhibai/91 20766
+nianzhibai/91 20796
 nicbarker/clay 20780
 nickg/nvc 20787
 nicocha30/ligolo-ng 20781
@@ -1810,7 +1809,7 @@ nspire-emus/firebird 20787
 ntop/n2n 20781
 ntsc-rs/ntsc-rs 20783
 nucleic/kiwi 20788
-nudgebee/nudgebee 20766
+nudgebee/nudgebee 20796
 nulllatency/flowdriver 20788
 nullpo-head/wsl-distrod 20783
 nullroute1970/stormdns 20791
@@ -1852,7 +1851,7 @@ ofiwg/libfabric 20788
 ogrecave/ogre-next 20785
 ogsr/ogsr-engine 20790
 ohf-voice/piper1-gpl 20781
-okhsunrog/vpnhide 20766
+okhsunrog/vpnhide 20796
 olav-st/screencloud 20790
 olliz0r/sys-botbase 20790
 ome-projects/ome 20791
@@ -1988,7 +1987,7 @@ palemoky/chinese-poetry-api 20782
 pancaketas/lsfg-vk 20782
 panda-re/panda 20783
 paolostivanin/otpclient 20790
-papi-ux/polaris 20766
+papi-ux/polaris 20796
 paradedb/paradedb 20781
 parthjadhav/verve 20787
 particle-iot/device-os 20786
@@ -2099,7 +2098,7 @@ protonmail/proton-bridge 20784
 protospatial/nodetocode 20788
 provenance-emu/provenance 20781
 prusa3d/prusa-firmware 20783
-prusa3d/prusa-firmware-buddy 20766
+prusa3d/prusa-firmware-buddy 20796
 prusa3d/prusaslicer 20781
 prusti/prusti 20784
 ps2homebrew/open-ps2-loader 20783
@@ -2300,7 +2299,6 @@ sei-protocol/sei-chain 20783
 seladb/pcapplusplus 20783
 seleniumhq/docker-selenium 20781
 selinuxproject/selinux 20784
-selkies-project/selkies 20766
 sentrux/sentrux 20783
 seqan/seqan 20791
 serasidis/stm32_hid_bootloader 20791
@@ -2337,11 +2335,11 @@ simpleble/simpleble 20786
 simpleitk/simpleitk 20786
 simplex-chat/simplexmq 20787
 simsong/bulk_extractor 20785
-simsong/tcpflow 20766
+simsong/tcpflow 20796
 sipcapture/homer 20783
 sipp/sipp 20786
 siriusmart/youtube-tui 20786
-sirlynix/obs-kinect 20766
+sirlynix/obs-kinect 20796
 sisong/hdiffpatch 20783
 sivanlaai/rime-pure 20786
 sjqzhang/go-fastdfs 20782
@@ -2469,11 +2467,11 @@ swiftwave-org/swiftwave 20787
 swoole/phpx 20787
 swow/swow 20785
 sxhxliang/agent-studio 20791
-syllo/nvtop 20766
+syllo/nvtop 20796
 synfig/synfig 20783
 synopse/mormot2 20788
 syntasso/kratix 20788
-synthstromaudible/delugefirmware 20766
+synthstromaudible/delugefirmware 20796
 syself/cluster-api-provider-hetzner 20786
 sysulq/nginx-vts-exporter 20790
 sz3/libcimbar 20781
