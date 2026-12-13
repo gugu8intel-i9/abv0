@@ -285,7 +285,7 @@ jobs:
             fi
           done
           ./zig-out/bin/abv0 --registry packages/index.json doctor | tee doctor.txt || true
-          if grep -q 'broken' doctor.txt; then echo "doctor reports broken links after uninstall"; exit 1; fi
+          if ! grep -q 'no broken links' doctor.txt; then echo "doctor reports broken links after uninstall"; exit 1; fi
 
       - name: Install any GitHub release (gh:)
         shell: bash
