@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `abv0 uninstall` could leave a dead command behind (on Windows, `<pkg>.exe` and
+  `<pkg>.shim` in `~/.abv0/bin`), which then failed with "cannot run …: FileNotFound"
+  while `abv0 doctor` reported no broken links. Uninstall now also removes any command
+  that points into the removed package, even with no ownership record; a Windows
+  launcher that cannot be deleted while abv0 runs is removed as soon as it exits.
+  `abv0 doctor` reports such commands, and `abv0 fix` removes them.
+
 ## 2.8.0 (2026-10-28)
 
 ### Faster
