@@ -243,12 +243,41 @@ fn standardPlan(a: Allocator, id: []const u8, format: Format) !Plan {
     var parts = std.mem.splitScalar(u8, id, '/');
     const author = try slugTitle(a, parts.next().?);
     const title = try slugTitle(a, parts.next().?);
-    return .{
-        .url = try std.fmt.allocPrint(a, "https://standardebooks.org/ebooks/{s}/downloads/{s}.{s}?source=download", .{ id, stem, ext }),
-        .ext = ext,
-        .title = title,
-        .author = author,
-    };
+    // The download link now answers with a "your download has started" page
+    // whose refresh link carries a one-time token; that link gives the file.
+    var url = try std.fmt.allocPrint(a, "https://standardebooks.org/ebooks/{s}/downloads/{s}.{s}?source=download", .{ id, stem, ext });
+    const path = try std.fmt.allocPrint(a, "/ebooks/{s}/downloads/{s}.{s}", .{ id, stem, ext });
+    if (net.fetchToString(a, url, 1024 * 1024, .{})) |page| {
+        if (tokenLink(page, path)) |link| url = try std.fmt.allocPrint(a, "https://standardebooks.org{s}", .{link});
+    } else |_| {}
+    return .{ .url = url, .ext = ext, .title = title, .author = author };
+}
+
+/// Finds the one-time download link for `path` in Standard Ebooks'
+/// "download started" page. Only a link to that same file is taken.
+fn tokenLink(page: []const u8, path: []const u8) ?[]const u8 {
+    var rest = page;
+    while (std.mem.indexOf(u8, rest, path)) |i| {
+        const tail = rest[i..];
+        const end = std.mem.indexOfAny(u8, tail, "\"'<> ") orelse tail.len;
+        const link = tail[0..end];
+        const q = link[path.len..];
+        if (std.mem.startsWith(u8, q, "?download-token=") and q.len > "?download-token=".len and
+            std.mem.indexOfAny(u8, q["?download-token=".len..], "&?#%") == null) return link;
+        rest = tail[end..];
+    }
+    return null;
+}
+
+test "tokenLink finds the one-time Standard Ebooks link" {
+    const p = "/ebooks/jane-austen/emma/downloads/jane-austen_emma.epub";
+    const page =
+        \\<a href="/ebooks/jane-austen/emma/downloads/jane-austen_emma.epub">x</a>
+        \\<meta http-equiv="refresh" content="0; url=/ebooks/jane-austen/emma/downloads/jane-austen_emma.epub?download-token=17.6a9e"/>
+    ;
+    try testing.expectEqualStrings(p ++ "?download-token=17.6a9e", tokenLink(page, p).?);
+    try testing.expect(tokenLink("<a href=\"/ebooks/x/downloads/y.epub?download-token=1\">", p) == null);
+    try testing.expect(tokenLink("url=" ++ p ++ "?download-token=1&next=//evil", p) == null);
 }
 
 fn archivePlan(a: Allocator, id: []const u8, format: Format) !Plan {

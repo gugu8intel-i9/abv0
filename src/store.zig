@@ -1026,6 +1026,16 @@ pub const Store = struct {
             exe_gone = true;
         } else |e| {
             exe_gone = e == error.FileNotFound;
+            // A launcher hard-linked to the running abv0 (or one that is
+            // running itself) cannot be deleted now on Windows. Remove the
+            // pair as soon as this process has exited.
+            if (!exe_gone and os == .windows) {
+                const shim_name = try std.fmt.allocPrint(a, "{s}{s}", .{ name, shim.shim_suffix });
+                defer a.free(shim_name);
+                const shim_path = try std.fs.path.join(a, &.{ bin_dir, shim_name });
+                defer a.free(shim_path);
+                if (deleteAfterExit(a, &.{ exe_path, shim_path })) return true;
+            }
         }
         if (os == .windows and exe_gone) {
             const shim_name = try std.fmt.allocPrint(a, "{s}{s}", .{ name, shim.shim_suffix });
@@ -1037,6 +1047,84 @@ pub const Store = struct {
             } else |_| {}
         }
         return removed;
+    }
+
+    /// Delete `paths` once this process has exited, from a detached `cmd`
+    /// (Windows only: it cannot delete a file mapped by a running image).
+    /// True when the deletion was handed off.
+    fn deleteAfterExit(a: std.mem.Allocator, paths: []const []const u8) bool {
+        if (builtin.os.tag != .windows) return false;
+        var cmd = std.ArrayList(u8).init(a);
+        defer cmd.deinit();
+        cmd.appendSlice("ping -n 3 127.0.0.1 >nul & del /f /q") catch return false;
+        for (paths) |p| {
+            // Quotes, % and line breaks would change the command; such a path is left alone.
+            if (std.mem.indexOfAny(u8, p, "\"%\r\n&|<>^") != null) return false;
+            cmd.writer().print(" \"{s}\"", .{p}) catch return false;
+        }
+        var child = std.process.Child.init(&.{ "cmd.exe", "/d", "/c", cmd.items }, a);
+        child.stdin_behavior = .Ignore;
+        child.stdout_behavior = .Ignore;
+        child.stderr_behavior = .Ignore;
+        child.spawn() catch return false;
+        return true;
+    }
+
+    pub const Dangling = struct { name: []const u8, target: []const u8 };
+
+    /// Commands in the bin directory whose program is gone: on Windows a
+    /// `.shim` whose target does not exist, elsewhere a symlink that no longer
+    /// resolves. Only those pointing into this store are listed, so a link the
+    /// user made by hand is never touched.
+    pub fn danglingBins(self: *const Store, a: std.mem.Allocator, os: std.Target.Os.Tag) ![]Dangling {
+        var out = std.ArrayList(Dangling).init(a);
+        var dir = std.fs.cwd().openDir(self.bin_root, .{ .iterate = true }) catch return out.toOwnedSlice();
+        defer dir.close();
+        var it = dir.iterate();
+        while (try it.next()) |entry| {
+            var target: []const u8 = undefined;
+            var name: []const u8 = undefined;
+            if (os == .windows) {
+                if (entry.kind != .file or !std.mem.endsWith(u8, entry.name, shim.shim_suffix)) continue;
+                const path = try std.fs.path.join(a, &.{ self.bin_root, entry.name });
+                const sh = shim.readShimFile(a, path) catch continue;
+                target = sh.path;
+                name = entry.name[0 .. entry.name.len - shim.shim_suffix.len];
+            } else {
+                if (entry.kind != .sym_link) continue;
+                var buf: [std.fs.MAX_PATH_BYTES]u8 = undefined;
+                const link = dir.readLink(entry.name, &buf) catch continue;
+                target = try a.dupe(u8, link);
+                name = entry.name;
+            }
+            if (!std.mem.startsWith(u8, target, self.store_root)) continue;
+            if (platform.pathExists(target)) continue;
+            try out.append(.{ .name = try a.dupe(u8, name), .target = target });
+        }
+        return out.toOwnedSlice();
+    }
+
+    /// Remove every dangling command (see `danglingBins`) and its ownership
+    /// record. Returns how many went.
+    pub fn removeDanglingBins(self: *Store, a: std.mem.Allocator) !usize {
+        var arena = std.heap.ArenaAllocator.init(a);
+        defer arena.deinit();
+        const aa = arena.allocator();
+        const list = try self.danglingBins(aa, builtin.os.tag);
+        if (list.len == 0) return 0;
+        var guard = try Guard.acquire(aa, self.locks_root, owners_lock);
+        defer guard.release();
+        var owners: Owners = undefined;
+        try self.readOwners(&owners, aa);
+        defer owners.deinit();
+        var n: usize = 0;
+        for (list) |d| {
+            if (!safepath.isValidId(d.name)) continue;
+            if (removeBinFiles(aa, self.bin_root, d.name, builtin.os.tag) catch false) n += 1;
+            dropOwner(&owners.recs, "bin", d.name);
+        }
+        try self.writeOwners(aa, owners.recs.items);
+        return n;
     }
 
     pub const BinHealth = enum { ok, missing_exe, missing_shim, bad_shim, missing_target };
@@ -1555,6 +1643,13 @@ pub const Store = struct {
             }
         }
 
+        // Commands that pointed into what was just removed but had no ownership
+        // record (an install interrupted before the record was written, or an
+        // older abv0) would be left dead in the bin folder.
+        if (self.removeDanglingBins(a)) |n| {
+            if (n > 0) removed = true;
+        } else |_| {}
+
         // Drop the WAL so a future install does not think it crashed.
         var w = wal.Wal.init(a, self.store_root, pkg.name) catch return removed;
         defer w.deinit();
@@ -1893,6 +1988,20 @@ pub const Store = struct {
                 term.print("  {s}broken{s} {s} -> {s}{s}\n", .{ term.red, term.reset, pkg.name, bin_name, why });
             }
         }
+        // Commands no installed package claims, whose program is gone.
+        if (self.danglingBins(a, builtin.os.tag)) |list| {
+            defer {
+                for (list) |d| {
+                    a.free(d.name);
+                    a.free(d.target);
+                }
+                a.free(list);
+            }
+            for (list) |d| {
+                h.broken_links += 1;
+                term.print("  {s}broken{s} {s} -> {s} (gone; run `abv0 fix` to remove it)\n", .{ term.red, term.reset, d.name, d.target });
+            }
+        } else |_| {}
         if (h.broken_links == 0) term.print("  {s}ok{s}   no broken links\n", .{ term.green, term.reset });
 
         return h;
@@ -1928,6 +2037,9 @@ pub const Store = struct {
                 term.print("  {s}healed{s} {s}\n", .{ term.green, term.reset, pkg.name });
             }
         }
+        const swept = self.removeDanglingBins(a) catch 0;
+        if (swept > 0) term.print("  {s}removed{s} {d} commands whose program was gone\n", .{ term.green, term.reset, swept });
+        healed += swept;
         _ = try self.gc(a);
         return healed;
     }
@@ -3235,6 +3347,53 @@ test "isReleaseOf matches only that project's release downloads" {
     try testing.expect(!Store.isReleaseOf("https://github.com/sharkdp/fd/archive/v1.tar.gz", "sharkdp", "fd"));
     try testing.expect(!Store.isReleaseOf("https://evil.example/sharkdp/fd/releases/download/v1/x", "sharkdp", "fd"));
     try testing.expect(!Store.isReleaseOf("https://github.com/other/fd/releases/download/v1/x", "sharkdp", "fd"));
+}
+
+test "uninstall also removes a command that points into the package but has no record" {
+    if (builtin.os.tag == .windows) return error.SkipZigTest;
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    var s = try testStore(&tmp);
+    defer s.deinit();
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+
+    try tmp.dir.makePath("store/foo@1.0@x86_64-linux");
+    try tmp.dir.writeFile(.{ .sub_path = "store/foo@1.0@x86_64-linux/foo", .data = "program" });
+    const target = try std.fs.path.join(a, &.{ s.store_root, "foo@1.0@x86_64-linux", "foo" });
+    try tmp.dir.symLink(target, "bin/foo", .{});
+    // A link the user made to something outside the store is never touched.
+    try tmp.dir.symLink("/nonexistent/elsewhere", "bin/mine", .{});
+
+    const plats = [_]registry.PlatformInfo{.{ .name = "x86_64-linux" }};
+    try testing.expect(try s.uninstall(a, .{ .name = "foo", .version = "1.0", .platforms = &plats }));
+    var buf: [256]u8 = undefined;
+    try testing.expectError(error.FileNotFound, tmp.dir.readLink("bin/foo", &buf));
+    _ = try tmp.dir.readLink("bin/mine", &buf);
+}
+
+test "danglingBins lists only dead links into the store" {
+    if (builtin.os.tag == .windows) return error.SkipZigTest;
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    var s = try testStore(&tmp);
+    defer s.deinit();
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+
+    try tmp.dir.makePath("store/live@1@x86_64-linux");
+    try tmp.dir.writeFile(.{ .sub_path = "store/live@1@x86_64-linux/live", .data = "x" });
+    try tmp.dir.symLink(try std.fs.path.join(a, &.{ s.store_root, "live@1@x86_64-linux", "live" }), "bin/live", .{});
+    try tmp.dir.symLink(try std.fs.path.join(a, &.{ s.store_root, "gone@1@x86_64-linux", "gone" }), "bin/gone", .{});
+    try tmp.dir.symLink("/nonexistent/elsewhere", "bin/mine", .{});
+
+    const list = try s.danglingBins(a, builtin.os.tag);
+    try testing.expectEqual(@as(usize, 1), list.len);
+    try testing.expectEqualStrings("gone", list[0].name);
+    try testing.expectEqual(@as(usize, 1), try s.removeDanglingBins(a));
+    try testing.expectEqual(@as(usize, 0), (try s.danglingBins(a, builtin.os.tag)).len);
 }
 
 test "uninstall parks the tree; unpark brings it back; purge removes it" {
