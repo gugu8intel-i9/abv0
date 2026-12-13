@@ -10,6 +10,8 @@
   that points into the removed package, even with no ownership record; a Windows
   launcher that cannot be deleted while abv0 runs is removed as soon as it exits.
   `abv0 doctor` reports such commands, and `abv0 fix` removes them.
+- `book:standard/...` downloads failed with "not a real book": Standard Ebooks now
+  answers with a "download started" page. abv0 follows its one-time link to the file.
 
 ## 2.8.0 (2026-10-28)
 
