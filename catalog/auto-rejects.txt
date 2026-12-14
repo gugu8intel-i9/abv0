@@ -154,6 +154,7 @@ aomediacodec/libavif 20783
 apache/arrow 20780
 apache/camel-k 20787
 apache/casbin 20780
+apache/casbin-rs 20801
 apache/cloudberry 20785
 apache/devlake 20783
 apache/impala 20785
@@ -191,6 +192,7 @@ armmbed/daplink 20783
 arnetheduck/nlvm 20788
 arp242/goatcounter 20781
 arp242/uni 20787
+artefactapp/artefact 20801
 arthursonzogni/diagon 20783
 arthursonzogni/ftxui 20780
 artraweditor/art 20791
@@ -334,6 +336,7 @@ brndnmtthws/conky 20781
 brocode/fblog 20790
 brocode/fw 20790
 brontoguana/krasis 20791
+bronya0/kafka-king 20801
 brucedevices/firmware 20781
 bruderstein/npppluginmanager 20784
 brunolevy/geogram 20783
@@ -366,6 +369,7 @@ cafali/snapkey 20791
 caffeinelabs/motoko 20790
 cage-kiosk/cage 20783
 cagnulein/qdomyos-zwift 20787
+camm2325/microlink 20801
 cangzhang/champr 20784
 canonical/mir 20788
 canonical/multipass 20781
@@ -402,6 +406,7 @@ cesnet/ultragrid 20790
 cgal/cgal 20781
 cgdb/cgdb 20784
 chainbase-labs/manuscript-core 20790
+chainreactors/cyber-harness 20801
 chaos-mesh/chaos-mesh 20781
 chaoses-ib/ibeverythingext 20783
 chaoses-ib/ibinputsimulator 20790
@@ -548,6 +553,7 @@ czyt1988/saribbon 20785
 d00movenok/bounceback 20786
 d3v1l401/findcrypt-ghidra 20787
 dacotaco/priiloader 20790
+daijro/camoucat 20801
 daijro/camoufox 20773
 dalance/amber 20787
 dalathegreat/battery-emulator 20783
@@ -598,6 +604,7 @@ destan19/openappfilter 20783
 detanup01/gbe_fork 20783
 dev47apps/droidcam-obs-plugin 20788
 devbis/z03mmc 20785
+devsh-graphics-programming/nabla 20801
 dfeneyrou/palanteer 20783
 dfinity/ic 20784
 dfinity/internet-identity 20790
@@ -934,6 +941,7 @@ gojek/weaver 20790
 goldendict/goldendict 20781
 gongminmin/klayge 20783
 gonka-ai/gonka 20790
+goodrain/rainbond 20801
 google-ai-edge/litert 20787
 google-ar/arcore-android-sdk 20781
 google-deepmind/mujoco 20780
@@ -1084,6 +1092,7 @@ huxingyi/autoremesher 20782
 huxingyi/dust3d 20782
 hydr8gon/3beans 20790
 hydr8gon/noods 20786
+hydralauncher/hydra 20801
 hydrogen-music/hydrogen 20785
 hynetworks/tcp-brutal 20786
 hyozd/serialplot 20786
@@ -1106,6 +1115,7 @@ ijhack/qtpass 20786
 ikemen-engine/ikemen-go 20784
 iliasam/opensimplelidar 20783
 illera88/ponce 20784
+illusionyy/ps-patch-system 20801
 ilya-zlobintsev/lact 20787
 imageengine/cortex 20790
 imagick/imagick 20790
@@ -2028,6 +2038,7 @@ phandasm/waveform 20790
 phdlee/uvk5cec 20791
 phdussud/pico-dirtyjtag 20794
 philipk/boilr 20783
+philippe44/airconnect 20801
 phiresky/sqlite-zstd 20784
 phobos-developers/phobos 20791
 phodal/coca 20786
@@ -2108,11 +2119,14 @@ psviderski/unregistry 20782
 ptitseb/box64 20781
 pufferai/pufferlib 20781
 pufferpanel/pufferpanel 20784
+puredarwin/puredarwin 20801
 purescript/purescript 20781
 purplei2p/i2pd 20782
 pvpgn/pvpgn-server 20790
+pwbuild-team/perfect_works_build 20801
 pwsafe/pwsafe 20787
 px4/px4-autopilot 20780
+pyav-org/pyav 20801
 pygame-community/pygame-ce 20784
 pygame/pygame 20781
 pygobject/pycairo 20790
@@ -2290,6 +2304,7 @@ sciresm/boot9strap 20785
 scottlamb/moonfire-nvr 20784
 scp-fs2open/fs2open.github.com 20791
 scratcheverywhere/scratcheverywhere 20791
+sdatkinson/neuralampmodelerplugin 20801
 sdlpal/sdlpal 20783
 seadve/kooha 20782
 seadve/mousai 20785
@@ -2523,6 +2538,7 @@ thecruz/simple-manual-map-injector 20791
 theelixzammuto/moonlight-xbox 20790
 theforceengine/theforceengine 20786
 theinvisible/openfortigui 20791
+themaxmur/rs-key 20801
 thephd/sol2 20781
 therealaleph/masterhttprelayvpn-rust 20782
 thethingsnetwork/lorawan-stack 20786
@@ -2601,6 +2617,7 @@ tursodatabase/libsql 20780
 tuyenvm/openkey 20787
 tw93/kaku 20781
 tw93/pake 20780
+twoone-3/adguardhomeforroot 20801
 twosevenonet/edr-freeze 20787
 uber/piranha 20783
 ubuntu/lightdm 20786
@@ -2867,6 +2884,7 @@ zarosmm/obs-bilibili-stream 20790
 zdoom/gzdoom 20783
 zdoom/raze 20787
 zdz/serverstatus-rust 20783
+zed-industries/gpui 20801
 zeek/zeek 20781
 zelda64recomp/zelda64recomp 20781
 zensical/zensical 20781
