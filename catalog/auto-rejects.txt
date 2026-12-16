@@ -119,7 +119,7 @@ alibaba/loongcollector 20783
 alibaba/tengine 20794
 alibaba/zvec 20780
 alicevision/alicevision 20782
-alienatedsec/yi-hack-v5 20773
+alienatedsec/yi-hack-v5 20803
 aliyun/ossfs 20788
 alkaidlab/foundation-sunshine 20781
 allenk/geminiwatermarktool 20783
@@ -210,7 +210,6 @@ asterisk/asterisk 20782
 astra-toolbox/astra-toolbox 20790
 astronautlevel2/anemone3ds 20786
 asuswrt-merlin/asuswrt-merlin.ng-3004.gnuton 20780
-asuswrt-merlin/asuswrt-merlin.ng-gnuton 20773
 asymptote-labs/agent-beacon 20796
 async-profiler/async-profiler 20781
 atmosphere-nx/atmosphere 20780
@@ -422,7 +421,6 @@ checkra1n/pongoos 20783
 chen-and-sim/chordnova 20788
 chengyangkj/ros_qt5_gui_app 20785
 chenxuuu/sms_forwarding 20780
-chethan616/artefact 20773
 chexiongsheng/build_xlua_with_libs 20790
 chir24/unreal_mcp 20787
 chlumsky/msdf-atlas-gen 20785
@@ -554,7 +552,6 @@ d00movenok/bounceback 20786
 d3v1l401/findcrypt-ghidra 20787
 dacotaco/priiloader 20790
 daijro/camoucat 20801
-daijro/camoufox 20773
 dalance/amber 20787
 dalathegreat/battery-emulator 20783
 daminoup88/wattseal 20794
@@ -579,7 +576,6 @@ davatorium/rofi 20780
 david-oconnor/pyflow 20785
 dawsonjon/picorx 20790
 dayanch96/ytmusicultimate 20783
-db-lyon/ue-mcp 20773
 dbalsom/martypc 20787
 dborth/snes9xgx 20791
 dbt-labs/dbt 20780
@@ -629,7 +625,7 @@ directvt/vtm 20782
 dirtyjtag/dirtyjtag 20790
 discordmessenger/dm 20783
 dislord/nanovna-d 20791
-distr-sh/distr 20773
+distr-sh/distr 20803
 distrho/cardinal 20783
 distribution/distribution 20780
 diversenok/tokenuniverse 20790
@@ -695,7 +691,7 @@ edisionnano/qdiskinfo 20790
 edk2-porting/edk2-rk3588 20786
 eeeehex/revokehook 20790
 eelcocramer/node-bluetooth-serial-port 20791
-efeckc17/simple-todo-c 20773
+efeckc17/simple-todo-c 20803
 effekseer/effekseer 20784
 efugier/smartcat 20790
 eggheads/eggdrop 20790
@@ -722,7 +718,7 @@ emersion/mako 20783
 emersion/slurp 20785
 emersion/xdg-desktop-portal-wlr 20788
 emmyluals/emmylua-analyzer-rust 20791
-emp0ry/cs2-erscripts 20773
+emp0ry/cs2-erscripts 20803
 emsesp/ems-esp32 20786
 emuflight/emuflight 20791
 emukidid/swiss-gc 20784
@@ -781,7 +777,7 @@ exploits-forsale/collateral-damage 20791
 external-secrets/external-secrets 20781
 extism/extism 20787
 f4exb/sdrangel 20782
-f5oeo/tezuka_fw 20773
+f5oeo/tezuka_fw 20803
 facebookincubator/fizz 20785
 facontidavide/cloudini 20790
 facundoolano/rpg-cli 20784
@@ -915,7 +911,7 @@ gideros/gideros 20790
 giongto35/cloud-game 20783
 gitahead/gitahead 20783
 github/securitylab 20784
-gitoxidelabs/gitoxide 20773
+gitoxidelabs/gitoxide 20803
 giuspen/cherrytree 20782
 gkonovalov/android-vad 20791
 glfw/glfw 20780
@@ -1033,11 +1029,10 @@ hasherezade/pe-sieve 20782
 hasherezade/pe_to_shellcode 20783
 hashicorp/terraform-provider-google 20783
 haswitchplate/openhasp 20786
-hax0kartik/wumiibo 20773
+hax0kartik/wumiibo 20803
 hcavarsan/kftray 20784
 hdfgroup/hdf5 20786
 hedge-dev/unleashedrecomp 20781
-hehehai/voxtmini 20773
 heidisql/heidisql 20781
 helm-unittest/helm-unittest 20785
 helm/chart-releaser 20788
@@ -1190,7 +1185,6 @@ jaysmito101/terraforge3d 20785
 jayxon/leanify 20787
 jbuehler23/jackdaw 20790
 jcash/voronoi 20788
-jdkato/prose 20773
 jedisct1/libsodium 20780
 jedisct1/minisign 20783
 jedypod/open-display-transform 20791
@@ -1310,7 +1304,7 @@ knative/serving 20781
 knutwurst/marlin-2-0-x-anycubic-i3-mega-s 20787
 koderover/zadig 20783
 kokkos/kokkos 20783
-kokkos/mdspan 20773
+kokkos/mdspan 20803
 komet/mediaelch 20786
 komorebicarry/baidupcs-rust 20788
 konghayao/cn-font-split 20785
@@ -1418,10 +1412,9 @@ libplctag/libplctag 20787
 librecad/librecad 20781
 libreddit/libreddit 20787
 libredwg/libredwg 20784
-librespeed/speedtest-go 20773
 libressl/portable 20784
 libreswan/libreswan 20786
-libriscv/godot-sandbox 20773
+libriscv/godot-sandbox 20803
 librsync/librsync 20788
 libsdl-org/sdl 20780
 libsdl-org/sdl_image 20786
@@ -1480,12 +1473,12 @@ llnl/rose 20790
 llnl/sundials 20790
 llnl/zfp 20787
 localdesktop/localdesktop.github.io 20784
-localgpt-app/localgpt 20773
+localgpt-app/localgpt 20803
 loco-3d/crocoddyl 20785
 log4cplus/log4cplus 20784
 logrotate/logrotate 20784
 longbridge/gpui-kit 20780
-longsoft/ifrextractor-rs 20773
+longsoft/ifrextractor-rs 20803
 loot/loot 20784
 losehu/uv-k5-firmware-custom 20785
 losfair/mvsqlite 20784
@@ -1500,7 +1493,7 @@ ltaoo/wx_channels_download 20780
 luanti-org/luanti 20780
 luau-lang/luau 20781
 lucianodato/noise-repellent 20790
-lucydsl/liblucy 20773
+lucydsl/liblucy 20803
 ludo-technologies/pyscn 20786
 luka-dev/mib2q-carplay-rgi 20780
 luke-you/tacky-borders 20790
@@ -1594,7 +1587,6 @@ meta/folly 20790
 meta/proxygen 20790
 meta/sapling 20790
 meta/wangle 20790
-meta/watchman 20773
 metacall/core 20784
 metacraft-labs/codetracer 20785
 metatube-community/metatube-sdk-go 20787
@@ -1619,7 +1611,7 @@ microsoft/avml 20786
 microsoft/ccf 20787
 microsoft/directxshadercompiler 20782
 microsoft/ethr 20781
-microsoft/intelligent-terminal 20773
+microsoft/intelligent-terminal 20803
 microsoft/mfcmapi 20787
 microsoft/mimalloc 20780
 microsoft/msix-packaging 20786
@@ -1794,7 +1786,7 @@ nixos/patchelf 20782
 njbrown/texturelab 20788
 nlohmann/json 20780
 nm-l2tp/networkmanager-l2tp 20791
-nmap/ncrack 20773
+nmap/ncrack 20803
 nmrugg/stockfish.js 20785
 no-chicken/ov-watch 20783
 nobiyou/wx_channel 20783
@@ -1843,7 +1835,6 @@ nwchemgit/nwchem 20790
 nxp-imx/mfgtools 20790
 nyamisty/altserver-linux 20785
 nymtech/nym 20783
-nymtech/nym-vpn-client 20773
 o3de/o3de 20780
 o7-machinehum/phantomdrive 20787
 oaid/tengine 20782
@@ -1896,7 +1887,6 @@ openboard-org/openboard 20783
 openboardview/openboardview 20783
 openchemistry/avogadrolibs 20790
 openchoreo/openchoreo 20784
-opencloudos/nettrace 20773
 opencontainers/distribution-spec 20786
 opencontainers/image-spec 20782
 opencontainers/runc 20780
@@ -2087,7 +2077,7 @@ praydog/reframework 20781
 praydog/uevr 20782
 precice/precice 20787
 premake/premake-core 20782
-premohq/playtendoh 20773
+premohq/playtendoh 20803
 pritunl/pritunl-client 20785
 pritunl/pritunl-zero 20790
 private-octopus/picoquic 20788
@@ -2134,7 +2124,6 @@ qalculate/libqalculate 20783
 qalculate/qalculate-gtk 20785
 qalculate/qalculate-qt 20790
 qarmin/szyszka 20787
-qianxuntudou-ops/mytvb 20773
 qsgs-fans/freekill 20786
 qt-creator/qt-creator 20783
 qtgolang/sunnynet 20790
@@ -2264,12 +2253,11 @@ rusefi/rusefi 20785
 rust-embedded/cargo-binutils 20790
 rust-lang-ru/book 20791
 rust-minidump/rust-minidump 20791
-rustsec/rustsec 20773
 ruvnet/ruview 20780
 rux-lang/rux 20791
 ruyo/vrm4u 20783
 rvn0xsy/cooolis-ms 20787
-rxnaison/epson-waste-reset 20773
+rxnaison/epson-waste-reset 20803
 rzeldent/esp32cam-rtsp 20785
 s2e/s2e 20791
 sadoyan/aralez 20788
@@ -2280,7 +2268,7 @@ saghul/txiki.js 20783
 sail-sg/envpool 20784
 sakura-editor/sakura 20784
 saltpi/iplay 20785
-samizdatco/skia-canvas 20773
+samizdatco/skia-canvas 20803
 samtay/tetris 20786
 samtv12345/podfetch 20791
 samuelvanderwaal/metaboss 20790
@@ -2491,7 +2479,7 @@ syself/cluster-api-provider-hetzner 20786
 sysulq/nginx-vts-exporter 20790
 sz3/libcimbar 20781
 szad670401/hyperlpr 20781
-t-troll/alien-tools 20773
+t-troll/alien-tools 20803
 ta-lib/ta-lib 20784
 tactilityproject/tactility 20787
 tahoma2d/tahoma2d 20790
@@ -2556,7 +2544,7 @@ thundercls/xanalyzer 20785
 tiagolr/ripplerx 20790
 tianzerl/anime4kcpp 20783
 tiffany352/rink-rs 20790
-tihmstar/futurerestore 20773
+tihmstar/futurerestore 20803
 tihmstar/tsschecker 20788
 tiledb-inc/tiledb 20783
 tiltedphoques/tiltedevolution 20786
@@ -2726,7 +2714,7 @@ vtereshkov/umka-lang 20783
 vult-dsp/vult 20791
 wabarc/wayback 20783
 wack0/entii-for-workcubes 20788
-wadey/node-microtime 20773
+wadey/node-microtime 20803
 waditu/czsc 20781
 wal-g/wal-g 20782
 wallarm/api-firewall 20790
@@ -2853,7 +2841,6 @@ yianwillis/vimcdoc 20783
 ying32/govcl 20783
 yitter/idgenerator 20783
 yliu7949/koushare-dl 20787
-yokecd/yoke 20773
 yorukot/superfile 20780
 yoshisuga/mame4ios 20788
 youki-dev/youki 20781
