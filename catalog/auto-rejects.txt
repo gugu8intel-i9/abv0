@@ -7,6 +7,7 @@
 0xpolygon/bor 20786
 1003129155/jietuba 20790
 1340691923/elasticview 20785
+1catai/1catrt 20808
 1jehuang/mermaid-rs-renderer 20784
 1technophile/openmqttgateway 20782
 21cncstudio/project_aura 20787
@@ -84,6 +85,7 @@ agersant/polaris 20783
 agones-dev/agones 20781
 agraef/purr-data 20790
 ahrm/sioyek 20780
+ai-dynamo/aiperf 20808
 aide/aide 20788
 aiekick/imguifiledialog 20784
 aimrt/aimrt 20785
@@ -263,6 +265,7 @@ bcoles/kasld 20790
 bdring/fluidnc 20783
 beammw/beam 20788
 bedrocklinux/bedrocklinux-userland 20788
+bee-san/name-that-hash 20808
 benapetr/tuxmanager 20790
 benbuck/rbtray 20784
 benfred/py-spy 20780
@@ -320,12 +323,14 @@ bootc-dev/bootc 20783
 bowtieddevil/degenbot 20790
 bozimmerman/zimodem 20791
 bpftrace/bpftrace 20780
+bpwhelan/gamesentenceminer 20808
 bqlpfy/flux-panel 20787
 br0xen/boltbrowser 20788
 brahmgan/ganchain-v2 20784
 brainboxdotcc/dpp 20785
 brainflow-dev/brainflow 20784
 brandur/redis-cell 20785
+break-gfw/shadowsocksr-native 20808
 brechtsanders/xlsxio 20791
 brentp/mosdepth 20787
 brettcannon/python-launcher 20790
@@ -338,6 +343,7 @@ brontoguana/krasis 20791
 bronya0/kafka-king 20801
 brucedevices/firmware 20781
 bruderstein/npppluginmanager 20784
+bruhnn/bd2modmanager 20808
 brunolevy/geogram 20783
 brutpitt/glchaos.p 20787
 btcgpu/btcgpu 20790
@@ -346,6 +352,7 @@ buddy-compiler/buddy-mlir 20796
 bufbuild/protovalidate 20784
 buggins/coolreader 20791
 build-cpp/cmkr 20790
+bulletphysics/tiny-differentiable-simulator 20808
 bumptop/bumptop 20790
 bupticybee/texassolver 20783
 burntsushi/rust-snappy 20791
@@ -443,6 +450,7 @@ cisco-ai-defense/defenseclaw 20787
 cisco-talos/clamav 20781
 cjcliffe/cubicsdr 20794
 ckolivas/lrzip 20790
+cl91/neptuneos 20808
 clastix/kamaji 20783
 clechasseur/pathcopycopy 20786
 clementgallet/libtas 20790
@@ -554,6 +562,7 @@ dacotaco/priiloader 20790
 daijro/camoucat 20801
 dalance/amber 20787
 dalathegreat/battery-emulator 20783
+dalboris/vpaint 20808
 daminoup88/wattseal 20794
 danieleteti/delphimvcframework 20785
 danielpaulus/go-ios 20783
@@ -588,6 +597,7 @@ deanxv/genspark2api 20790
 deividalfa/stm32_soldering_iron_controller 20790
 dekunukem/daytripper 20782
 deltabeard/peanut-gb 20791
+dengxibo/sumatrapdf-plus 20808
 denoland/celld 20781
 denoland/deno_lint 20784
 denoland/rusty_v8 20782
@@ -600,6 +610,7 @@ destan19/openappfilter 20783
 detanup01/gbe_fork 20783
 dev47apps/droidcam-obs-plugin 20788
 devbis/z03mmc 20785
+devolutions/ironrdp 20808
 devsh-graphics-programming/nabla 20801
 dfeneyrou/palanteer 20783
 dfinity/ic 20784
@@ -701,6 +712,7 @@ eisenzopf/rvoip 20787
 eiz/synchronousaudiorouter 20785
 ekalinin/github-markdown-toc.go 20791
 elbywan/crystalline 20791
+electkismet/eltdx 20808
 electron/electron 20780
 elementsproject/lightning 20783
 elfmz/far2l 20783
@@ -1030,6 +1042,7 @@ hasherezade/pe_to_shellcode 20783
 hashicorp/terraform-provider-google 20783
 haswitchplate/openhasp 20786
 hax0kartik/wumiibo 20803
+haxefoundation/hashlink 20808
 hcavarsan/kftray 20784
 hdfgroup/hdf5 20786
 hedge-dev/unleashedrecomp 20781
@@ -1100,6 +1113,7 @@ hzqst/vmwarehardenedloader 20783
 i-am-shodan/usbarmyknife 20783
 i486/vxkex 20783
 iagooar/qqqa 20790
+iam5tilllearning/opensource-ai-glasses 20808
 iamaisim/projectairsim 20787
 ianmaclarty/amulet 20791
 icecc/icecream 20784
@@ -1240,6 +1254,7 @@ junghoonghae/tossinvest-cli 20791
 junkurihara/rust-rpxy 20788
 jurkovic-nikola/openlinkhub 20785
 jurplel/qview 20782
+juspay/superposition 20808
 justcallmekoko/esp32marauder 20780
 justrach/nanobrew 20786
 justrach/turboapi 20786
@@ -1258,6 +1273,7 @@ kamailio/kamailio 20783
 kanflo/opendps 20787
 kanisterio/kanister 20787
 kanryu/quickviewer 20790
+karawin/ka-radio32 20808
 karlstav/cava 20781
 kasmtech/kasmvnc 20781
 kaspanet/kaspad 20791
@@ -1314,6 +1330,7 @@ kornelski/dssim 20785
 kosua20/midivisualizer 20785
 kotatogram/kotatogram-desktop 20785
 kowainik/stan 20790
+krakjoe/apcu 20808
 krakjoe/parallel 20784
 krallin/tini 20780
 kraxarn/spotify-qt 20784
@@ -1391,6 +1408,7 @@ letscontrolit/espeasy 20782
 letsencrypt/boulder 20781
 lf-edge/eve 20790
 lh3/minimap2 20783
+liamg/traitor 20808
 liangliangnan/easy3d 20784
 liangliangnan/polyfit 20788
 liballeg/allegro5 20783
@@ -1558,6 +1576,7 @@ mathewnd/astral 20790
 matixyo/esp32-plane-radar 20787
 matrix-construct/tuwunel 20783
 matrixorigin/matrixone 20783
+matteo842/savestate 20808
 matterhorn-chat/matterhorn 20786
 mattn/sudo 20788
 mattwparas/steel 20783
@@ -1646,6 +1665,7 @@ misyltoad/vphysics-jolt 20785
 mitchellkrogza/apache-ultimate-bad-bot-blocker 20787
 mjbots/moteus 20785
 mkckr0/audio-share 20783
+mkiol/dsnote 20808
 ml-explore/mlx-swift 20783
 mm2/little-cms 20788
 mmaher88/logitune 20790
@@ -1685,6 +1705,7 @@ mozilla/cbindgen 20783
 mpromonet/v4l2rtspserver 20783
 mptre/yank 20784
 mrdrelliot/luminaengine 20790
+mrehkopf/sd2snes 20808
 mriscoc/ender3v2s1 20783
 mrpt/mrpt 20783
 mruby/mruby 20794
@@ -1827,6 +1848,7 @@ nvidia/cccl 20783
 nvidia/cuda-quantum 20786
 nvidia/cutlass 20780
 nvidia/dlss 20784
+nvidia/gpu-operator 20808
 nvidia/k8s-device-plugin 20782
 nvidia/mdl-sdk 20791
 nvidia/nvidia-container-toolkit 20782
@@ -1840,6 +1862,7 @@ o7-machinehum/phantomdrive 20787
 oaid/tengine 20782
 obengine/obengine 20787
 obsproject/obs-websocket 20782
+ocaml-community/utop 20808
 ocaml-ppx/ocamlformat 20787
 ocaml/ocaml 20781
 oceanbase/oceanbase 20780
@@ -1900,6 +1923,7 @@ opendune/opendune 20784
 openepaperlink/openepaperlink 20783
 openethercatsociety/soem 20783
 openfaas/faasd 20783
+openfactorioservermanager/factorio-server-manager 20808
 openfast/openfast 20787
 openframeworks/openframeworks 20780
 opengamingcollective/asusctl 20790
@@ -1923,6 +1947,7 @@ opennmt/ctranslate2 20782
 opennox/opennox 20790
 openprinting/cups 20784
 openresty/openresty 20787
+openriti-platform/openriti 20808
 opensc/opensc 20783
 opensc2k/opensc2k 20787
 openshift/hypershift 20790
@@ -2136,6 +2161,7 @@ quiet-node/thuki 20790
 quii/learn-go-with-tests 20780
 quiniouben/vban 20790
 quotient-im/quaternion 20790
+qwenaudio/fun-asr 20808
 qwerttvv/beijing-iptv 20783
 qwq233/ohmykeymint 20790
 rabbitstack/fibratus 20783
@@ -2238,6 +2264,7 @@ royshil/obs-backgroundremoval 20782
 rpi-monitor/rpi-monitor 20794
 rpm-software-management/rpm 20790
 rsadsb/adsb_deku 20788
+rsasaki0109/visloc-rs 20808
 rsdkmodding/sonic-mania-decompilation 20788
 rsyncproject/rsync 20781
 rsyslog/rsyslog 20783
@@ -2306,6 +2333,7 @@ sentrux/sentrux 20783
 seqan/seqan 20791
 serasidis/stm32_hid_bootloader 20791
 serge1/elfio 20787
+sergiotapia/torrentinim 20808
 serhmarch/modbustools 20790
 sethrobinson/patchy 20787
 setsunayukiovo/x64dbg-mcp 20790
@@ -2377,6 +2405,7 @@ soedinglab/hh-suite 20790
 sofa-framework/sofa 20785
 softethervpn/softethervpn_stable 20783
 solaceproducts/solace-agent-mesh 20787
+solana-foundation/pay 20808
 solokeys/solo2 20788
 solosky/pixl.js 20785
 solr159/javboss 20788
@@ -2512,6 +2541,7 @@ tencent/tnn 20782
 tencent/xlua 20780
 tencentcloud/cubesandbox 20780
 tensorchord/pgvecto.rs 20783
+tesseract-ocr/tesseract 20808
 tesseract-robotics/trajopt 20791
 tessi/wasmex 20790
 texstudio-org/texstudio 20782
@@ -2613,6 +2643,7 @@ uccl-project/uccl 20784
 uclouvain/openjpeg 20786
 udem-dlteam/pnut 20791
 ue4ss-re/re-ue4ss 20783
+ufna/varest 20808
 ufoscout/docker-compose-wait 20784
 ufrisk/leechcore 20787
 uhop/node-re2 20790
@@ -2640,6 +2671,7 @@ upliftgames/wally 20791
 uriopass/egregoria 20784
 uroni/urbackup_backend 20787
 usagi-flow/evil-helix 20785
+usagi/rust-memory-container-cs 20808
 usbguard/usbguard 20785
 usbhost/mx_ffmpeg 20783
 usbridge-technologies/usbridge-remote 20790
@@ -2712,6 +2744,7 @@ vslavik/diff-pdf 20782
 vslavik/winsparkle 20784
 vtereshkov/umka-lang 20783
 vult-dsp/vult 20791
+w-okada/voice-changer 20808
 wabarc/wayback 20783
 wack0/entii-for-workcubes 20788
 wadey/node-microtime 20803
@@ -2785,6 +2818,7 @@ wyx176/nps-socks5 20790
 x2bool/xlite 20785
 x64dbg/x64dbg 20780
 xaos-project/xaos 20790
+xberg-io/tree-sitter-language-pack 20808
 xboxdev/extract-xiso 20785
 xcuri0/rebaruefi 20783
 xdp-project/xdp-tutorial 20783
@@ -2902,6 +2936,7 @@ zpl-c/enet 20787
 zquestclassic/zquestclassic 20790
 zquestz/s 20783
 zrythm/zrythm 20783
+zseven-w/op-studio 20808
 ztxz16/fastllm 20782
 zu1k/nali 20782
 zufuliu/notepad4 20782
