@@ -16,13 +16,16 @@ the isolated abv0 home is set. Environment:
 
 Each figure is a mean wall time of a child process, measured with
 time.perf_counter(), so process start-up and exit are included. An abv0
-failure exits 1 and fails the job. A Homebrew failure is shown in its cell
-and never fails the job.
+failure exits 1 and fails the job. A Homebrew or zerobrew failure is shown in
+its cell and never fails the job. Each of their commands is stopped after
+LIMIT_S: Homebrew has no new bottles for Intel Macs, and building the five
+tools from source would outlast the job.
 """
 
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -44,6 +47,9 @@ INFO_RUNS = 20
 LIST_RUNS = 20
 STARTUP_RUNS = 50
 
+LIMIT_S = 300       # longest one Homebrew or zerobrew command may take
+TIMED_OUT = 124     # exit code run() reports for a command it stopped
+
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 DONE = re.compile(r"^done (\d+) packages in ([0-9.]+)ms\s*$", re.M)
 
@@ -52,14 +58,35 @@ class Abv0Failure(Exception):
     pass
 
 
-def run(argv, env):
-    """Run argv once. Returns (wall ms, exit code, output without colours)."""
-    start = time.perf_counter()
-    proc = subprocess.run(argv, env=env, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT)
-    wall = (time.perf_counter() - start) * 1000.0
-    text = ANSI.sub("", proc.stdout.decode("utf-8", "replace"))
-    return wall, proc.returncode, text
+def run(argv, env, limit=None):
+    """Run argv once. Returns (wall ms, exit code, output without colours).
+
+    After `limit` seconds the command and its process group are killed, and
+    the exit code is TIMED_OUT. Output goes to a file, not a pipe, so a
+    detached grandchild cannot keep this waiting.
+    """
+    with tempfile.TemporaryFile() as log:
+        start = time.perf_counter()
+        proc = subprocess.Popen(argv, env=env, stdout=log,
+                                stderr=subprocess.STDOUT,
+                                start_new_session=limit is not None)
+        try:
+            code = proc.wait(timeout=limit)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+            code = TIMED_OUT
+        wall = (time.perf_counter() - start) * 1000.0
+        log.seek(0)
+        out = log.read()
+    return wall, code, ANSI.sub("", out.decode("utf-8", "replace"))
+
+
+def reason(code):
+    """The table cell for a command that did not succeed."""
+    if code == TIMED_OUT:
+        return "timed out (%d s)" % LIMIT_S
+    return "failed (exit %d)" % code
 
 
 def tail(text, lines=20):
@@ -77,7 +104,7 @@ def mean_ms(label, fn, runs, strict):
         if code != 0:
             if strict:
                 raise Abv0Failure("%s exited %d:\n%s" % (label, code, tail(text)))
-            return None, "failed (exit %d)" % code
+            return None, reason(code)
         return wall, None
 
     _, err = attempt()
@@ -181,7 +208,7 @@ class Bench(object):
     # -- Homebrew ---------------------------------------------------------
 
     def brew_run(self, *args):
-        return run([self.brew] + list(args), self.brew_env)
+        return run([self.brew] + list(args), self.brew_env, LIMIT_S)
 
     def brew_clear(self):
         """Uninstall the test formulae if the runner preinstalled them.
@@ -216,25 +243,25 @@ class Bench(object):
         self.brew_clear_downloads()
         wall, code, text = self.brew_run("install", *BREW)
         if code != 0:
-            self.notes.append("brew install failed (exit %d):\n%s" % (code, tail(text, 8)))
-            return "failed (exit %d)" % code
+            self.notes.append("brew install %s:\n%s" % (reason(code), tail(text, 8)))
+            return reason(code)
         return wall
 
     def brew_warm(self):
         wall1, code, text = self.brew_run("uninstall", *BREW)
         if code != 0:
-            self.notes.append("brew uninstall failed (exit %d):\n%s" % (code, tail(text, 8)))
-            return "failed (exit %d)" % code
+            self.notes.append("brew uninstall %s:\n%s" % (reason(code), tail(text, 8)))
+            return reason(code)
         wall2, code, text = self.brew_run("install", *BREW)
         if code != 0:
-            self.notes.append("brew reinstall failed (exit %d):\n%s" % (code, tail(text, 8)))
-            return "failed (exit %d)" % code
+            self.notes.append("brew reinstall %s:\n%s" % (reason(code), tail(text, 8)))
+            return reason(code)
         return wall1 + wall2
 
     def brew_mean(self, label, argv, runs):
         if not self.brew:
             return "n/a"
-        value, err = mean_ms(label, lambda: run(argv, self.brew_env), runs, strict=False)
+        value, err = mean_ms(label, lambda: run(argv, self.brew_env, LIMIT_S), runs, strict=False)
         if err:
             self.notes.append("%s: %s" % (label, err))
             return err
@@ -243,13 +270,13 @@ class Bench(object):
     # -- zerobrew ---------------------------------------------------------
 
     def zb_run(self, *args):
-        return run([self.zb] + list(args), dict(os.environ))
+        return run([self.zb] + list(args), dict(os.environ), LIMIT_S)
 
     def zb_install(self, label):
         wall, code, text = self.zb_run("install", *BREW)
         if code != 0:
-            self.notes.append("zb %s failed (exit %d): %s" % (label, code, tail(text, 4)))
-            return "failed (exit %d)" % code
+            self.notes.append("zb %s %s: %s" % (label, reason(code), tail(text, 4)))
+            return reason(code)
         return wall
 
     def zb_cold(self):
@@ -262,8 +289,8 @@ class Bench(object):
             return "n/a"
         wall1, code, text = self.zb_run("uninstall", *BREW)
         if code != 0:
-            self.notes.append("zb uninstall failed (exit %d): %s" % (code, tail(text, 4)))
-            return "failed (exit %d)" % code
+            self.notes.append("zb uninstall %s: %s" % (reason(code), tail(text, 4)))
+            return reason(code)
         wall2 = self.zb_install("reinstall")
         return wall1 + wall2 if isinstance(wall2, float) else wall2
 
@@ -310,14 +337,16 @@ class Bench(object):
         abv0_cold = self.abv0_cold()
         self.abv0_check_tools()
         brew_cold = self.brew_cold() if brew else "n/a"
-        self.zb_rows["Cold install: rg, fd, bat, jq, fzf"] = self.zb_cold()
+        zb_cold = self.zb_cold()
+        self.zb_rows["Cold install: rg, fd, bat, jq, fzf"] = zb_cold
         self.add("Cold install: rg, fd, bat, jq, fzf", abv0_cold, brew_cold)
 
         print("==> warm reinstall (uninstall + install)", flush=True)
         abv0_warm = self.abv0_warm()
         self.abv0_check_tools()
-        brew_warm = self.brew_warm() if brew else "n/a"
-        self.zb_rows["Warm reinstall: uninstall + install"] = self.zb_warm()
+        brew_warm = self.brew_warm() if isinstance(brew_cold, float) else "n/a"
+        self.zb_rows["Warm reinstall: uninstall + install"] = (
+            self.zb_warm() if isinstance(zb_cold, float) else "n/a")
         self.add("Warm reinstall: uninstall + install", abv0_warm, brew_warm)
 
         print("==> repeated commands", flush=True)
@@ -348,7 +377,7 @@ class Bench(object):
         self.measure_download()
 
     def zb_mean(self, label, argv, runs):
-        value, err = mean_ms(label, lambda: run(argv, dict(os.environ)), runs, strict=False)
+        value, err = mean_ms(label, lambda: run(argv, dict(os.environ), LIMIT_S), runs, strict=False)
         if err:
             self.notes.append("%s: %s" % (label, err))
             return err
