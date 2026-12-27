@@ -2,7 +2,9 @@
 
 **A fast, verifying package manager written in Zig. Linux, macOS and Windows.**
 
-**[Watch the launch video](https://gofile.io/d/Y9U5TXwu)** (2 minutes, 4K), or the [1080p version](https://gofile.io/d/1YQF42rb).
+
+
+
 
 `abv0` installs prebuilt release binaries into a content-addressed store under `~/.abv0`,
 then links them onto your `PATH`. There is no interpreter to boot, no formula DSL to
