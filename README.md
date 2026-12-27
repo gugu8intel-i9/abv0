@@ -1,7 +1,13 @@
+
+
 # abv0
 
 **A fast, verifying package manager written in Zig. Linux, macOS and Windows.**
 
+
+
+
+https://github.com/user-attachments/assets/7aa7327b-c6e9-469f-a8fd-93816ed0b3cb
 
 
 
