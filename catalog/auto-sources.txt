@@ -6024,7 +6024,7 @@ gobby gobby/gobby
 jolt jordond/jolt
 thuki quiet-node/thuki
 secretnetwork scrtlabs/SecretNetwork
-azure-dev Azure/azure-dev
+azure-azure-dev Azure/azure-dev
 imthemes Patitotective/ImThemes
 focus ayoisaiah/focus
 uzi devflowinc/uzi
